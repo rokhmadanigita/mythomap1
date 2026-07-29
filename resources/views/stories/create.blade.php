@@ -3,419 +3,275 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tambah Cerita Baru - MythoMap</title>
+    <title>Record Legend - MythoMap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ asset('css/mythomap.css') }}">
     <style>
-        :root {
-            color-scheme: dark;
-            font-family: 'Inter', Arial, sans-serif;
-            background: #08101a;
-            color: #eef2f6;
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 24px; position: relative; z-index: 10; }
+        .form-card { background: rgba(15, 10, 5, 0.9); border: 1px solid var(--border); padding: 40px; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.7); backdrop-filter: blur(10px); }
+        .form-card h1 { font-family: 'Cinzel', serif; color: var(--gold-light); text-align: center; margin-bottom: 30px; text-shadow: 0 0 15px rgba(200,146,42,0.4); }
+
+        .form-section { margin-bottom: 30px; border-bottom: 1px solid rgba(200,146,42,0.1); padding-bottom: 20px; }
+        .form-section h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1rem; margin-bottom: 15px; letter-spacing: 1px; }
+
+        label { display: block; color: var(--ink-dim); margin-bottom: 8px; font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 1px; }
+        input, select, textarea {
+            width: 100%; background: rgba(200,146,42,0.05); border: 1px solid rgba(200,146,42,0.2);
+            padding: 12px; color: var(--ink); font-family: 'Crimson Text', serif; font-size: 1.1rem; border-radius: 4px; outline: none; transition: all 0.3s;
         }
-        * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top left, rgba(238,242,246,0.08), transparent 20%), #08101a; }
-        a { color: inherit; text-decoration: none; }
-        .page-shell { padding: 32px 40px; max-width: 900px; margin: 0 auto; }
-        .page-header { margin-bottom: 32px; }
-        .page-header h1 { margin: 0 0 8px 0; font-size: 2.5rem; background: linear-gradient(135deg, #e77f1b, #f4b92d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; }
-        .page-header p { margin: 0; color: #90a2bb; font-size: 1.05rem; }
-        .page-header .button { float: right; margin-top: -50px; }
-        .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: #eef2f6; transition: all 0.3s ease; font-weight: 600; }
-        .button:hover { transform: translateY(-2px); background: rgba(255,255,255,0.14); border-color: rgba(247,187,83,0.4); box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
-        .button.primary { background: linear-gradient(135deg, #e77f1b, #f4b92d); color: #08101a; border-color: transparent; box-shadow: 0 4px 15px rgba(231,127,27,0.3); }
-        .button.primary:hover { box-shadow: 0 6px 20px rgba(231,127,27,0.4); }
-        .form-shell { background: linear-gradient(135deg, rgba(14,22,34,0.98), rgba(20,32,48,0.95)); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; box-shadow: 0 24px 70px rgba(0,0,0,0.3); padding: 36px; backdrop-filter: blur(10px); }
-        .form-section { margin-bottom: 32px; }
-        .form-section h3 { margin: 0 0 20px; font-size: 1.1rem; color: #e8eef8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; }
-        .form-group { display: grid; gap: 12px; margin-bottom: 20px; }
-        label { color: #c8d5e3; font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-        label .required { color: #f4b92d; }
-        input, select, textarea { width: 100%; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #eef2f6; padding: 14px 16px; outline: none; transition: all 0.3s ease; font-family: inherit; }
-        input::placeholder, textarea::placeholder { color: #5f7a96; }
-        input:hover, select:hover, textarea:hover { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); }
-        input:focus, select:focus, textarea:focus { border-color: rgba(247,187,83,0.6); background: rgba(255,255,255,0.09); box-shadow: 0 0 20px rgba(247,187,83,0.15); }
-        select { cursor: pointer; }
-        select option { color: #0f172a; background: #ffffff; }
-        input[type="number"] { font-family: 'Courier New', monospace; }
-        textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
-        input[type="file"] { display: none; }
-        .file-input-wrapper {
-            position: relative;
-            display: block;
-            cursor: pointer;
-            margin-top: 8px;
+        input:focus, select:focus, textarea:focus { border-color: var(--gold); background: rgba(200,146,42,0.1); }
+
+        select option { background-color: #1a1510; color: #f5ead8; }
+
+        .btn-submit {
+            width: 100%; background: linear-gradient(135deg, var(--gold-dim), var(--gold)); color: #000;
+            font-family: 'Cinzel', serif; padding: 15px; border: 1px solid var(--gold-light);
+            font-weight: bold; cursor: pointer; letter-spacing: 2px; transition: all 0.3s; border-radius: 4px;
         }
-        .file-input-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 24px;
-            border: 2px dashed rgba(247,187,83,0.4);
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(247,187,83,0.08), rgba(231,127,27,0.06));
-            transition: all 0.3s ease;
-            cursor: pointer;
-            color: #c8d5e3;
-            font-weight: 600;
-            text-align: center;
-            min-height: 80px;
-        }
-        .file-input-wrapper:hover .file-input-label {
-            border-color: rgba(247,187,83,0.7);
-            background: linear-gradient(135deg, rgba(247,187,83,0.15), rgba(231,127,27,0.12));
-            box-shadow: 0 0 20px rgba(247,187,83,0.1);
-        }
-        .file-input-wrapper input[type="file"]:focus ~ .file-input-label {
-            border-color: rgba(247,187,83,0.8);
-            background: linear-gradient(135deg, rgba(247,187,83,0.2), rgba(231,127,27,0.15));
-            box-shadow: 0 0 25px rgba(247,187,83,0.15);
-        }
-        .file-input-icon {
-            font-size: 24px;
-            opacity: 0.8;
-        }
-        .file-input-text {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            text-align: left;
-        }
-        .file-input-text .main { color: #e8eef8; font-size: 1rem; }
-        .file-input-text .sub { color: #8a9bb4; font-size: 0.85rem; font-weight: 400; }
-        .file-name-display {
-            margin-top: 12px;
-            padding: 12px 14px;
-            border-radius: 8px;
-            background: rgba(79, 184, 63, 0.15);
-            color: #7dd589;
-            font-size: 0.9rem;
-            display: none;
-            align-items: center;
-            gap: 8px;
-        }
-        .file-name-display.show { display: flex; }
-        .file-name-display::before { content: '✓'; font-weight: bold; }
-        .file-list {
-            margin-top: 12px;
+        .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 0 20px rgba(200,146,42,0.4); }
+
+        .image-preview-container {
             display: grid;
-            gap: 8px;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
         }
-        .file-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 14px;
-            border-radius: 8px;
-            background: rgba(79, 184, 63, 0.15);
-            color: #7dd589;
-            font-size: 0.9rem;
-        }
-        .file-item-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-        }
-        .file-item-info::before {
-            content: '✓';
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-        .file-item-remove {
-            background: rgba(255, 100, 100, 0.2);
-            color: #ff8080;
-            border: none;
+        .preview-item {
+            position: relative;
+            border: 1px solid var(--border);
             border-radius: 4px;
-            padding: 4px 8px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            transition: all 0.2s ease;
-            flex-shrink: 0;
-        }
-        .file-item-remove:hover {
-            background: rgba(255, 100, 100, 0.4);
-        }
-        .file-count {
-            padding: 8px 12px;
-            margin-top: 8px;
-            border-radius: 6px;
-            background: rgba(247, 187, 83, 0.1);
-            color: #f4b92d;
-            font-size: 0.85rem;
-            text-align: center;
-        }
-        .error-list { margin-bottom: 20px; padding: 18px 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(184,28,24,0.2), rgba(184,28,24,0.1)); border: 1.5px solid rgba(255,120,120,0.3); color: #ffb5b5; }
-        .error-list strong { display: block; margin-bottom: 10px; font-weight: 700; color: #ff9a9a; }
-        .error-list ul { margin: 0; padding-left: 20px; }
-        .error-list li { margin-bottom: 6px; line-height: 1.5; }
-        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        @media (max-width: 600px) {
-            .input-row { grid-template-columns: 1fr; }
-        }
-        button.submit { width: 100%; padding: 16px 24px; border-radius: 12px; border: none; background: linear-gradient(135deg, #e77f1b, #f4b92d); color: #08101a; font-weight: 700; cursor: pointer; font-size: 1.05rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(231,127,27,0.3); }
-        button.submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(231,127,27,0.4); }
-        button.submit:active { transform: translateY(0); }
-        .map-section { margin-top: 24px; }
-        .map-picker {
-            width: 100%;
-            height: 420px;
-            border-radius: 16px;
             overflow: hidden;
-            margin-top: 16px;
-            border: 1.5px solid rgba(255,255,255,0.12);
-            background: rgba(255,255,255,0.03);
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            aspect-ratio: 1;
+            background: rgba(0,0,0,0.3);
         }
-        .map-picker .map-title {
-            padding: 16px 20px;
-            margin: 0;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #a8b4c8;
-            background: rgba(0,0,0,0.2);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
-        #locationMap {
+        .preview-item img {
             width: 100%;
-            height: calc(100% - 54px);
+            height: 100%;
+            object-fit: cover;
         }
-        .leaflet-tile-pane {
-            filter: brightness(0.95);
+        .preview-item .index-tag {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: var(--gold-light);
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            font-family: 'Cinzel', serif;
+            border-top-left-radius: 4px;
         }
-        .leaflet-grid-layer > svg {
-            display: none !important;
+
+        .map-picker-container { position: relative; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+        .map-picker { height: 350px; width: 100%; }
+
+        #map { filter: sepia(0.3) saturate(0.8) brightness(0.9) hue-rotate(-5deg); }
+
+        .search-container { position: relative; margin-bottom: 15px; }
+        .search-loading { position: absolute; right: 12px; top: 38px; color: var(--gold); display: none; }
+        .search-loading.active { display: block; }
+
+        .file-upload-wrapper {
+            position: relative; width: 100%; height: 60px; background: rgba(200,146,42,0.05);
+            border: 2px dashed rgba(200,146,42,0.3); border-radius: 4px; display: flex;
+            align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;
         }
-        .leaflet-attribution-control {
-            display: none !important;
-        }
-        .leaflet-bottom.leaflet-right {
-            display: none !important;
-        }
-        .leaflet-container {
-            background: #08101a !important;
-        }
-        .form-helper { display: flex; gap: 6px; font-size: 0.85rem; color: #8a9bb4; margin-top: 8px; }
-        .form-helper::before { content: 'ℹ'; opacity: 0.6; }
+        .file-upload-wrapper:hover { background: rgba(200,146,42,0.1); border-color: var(--gold); }
+        .file-upload-wrapper input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .file-upload-content { display: flex; align-items: center; gap: 12px; color: var(--ink-dim); font-family: 'Cinzel', serif; font-size: 0.85rem; }
+
+        .btn-back-map { color: var(--gold-dim); text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.8rem; transition: 0.3s; }
+        .btn-back-map:hover { color: var(--gold-light); }
     </style>
 </head>
-<body>
-    <div class="page-shell">
-        <div class="page-header">
-            <div>
-                <h1>Tambah Cerita Baru</h1>
-                <p>Tambahkan legenda budaya dengan lokasi dan kategori yang tepat.</p>
-            </div>
-            <a href="{{ route('stories.index') }}" class="button">← Kembali ke Daftar Cerita</a>
+<body class="global-grain">
+    <div class="global-frame"></div>
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <a href="{{ url('/') }}" class="btn-back-map">← Return to World Map</a>
         </div>
 
-        <div class="form-shell">
-            @if($errors->any())
-                <div class="error-list">
-                    <strong>Ada kesalahan input:</strong>
-                    <ul>
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+        @if ($errors->any())
+            <div style="background: rgba(220,38,38,0.1); border: 1px solid #dc2626; color: #f87171; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                <ul style="margin-left: 20px;">
+                    @foreach ($errors->all() as $error) <li>{{ $error }}</li> @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="form-card">
+            <h1>Record New Legend</h1>
+            <div class="ornament">✦ ✧ ✦</div>
 
             <form action="{{ route('stories.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="form-section">
-                    <h3>📖 Informasi Dasar</h3>
-                    <div class="form-group">
-                        <label for="title">Judul <span class="required">*</span></label>
-                        <input type="text" id="title" name="title" value="{{ old('title') }}" required placeholder="Contoh: Naga Api dari Jawa Barat">
+                    <h3>Basic Information</h3>
+                    <div style="margin-bottom: 15px;">
+                        <label>Title</label>
+                        <input type="text" name="title" value="{{ old('title') }}" required placeholder="e.g. The Lost City of Atlantis">
                     </div>
-                    <div class="form-group">
-                        <label for="country">Negara <span class="required">*</span></label>
-                        <input type="text" id="country" name="country" value="{{ old('country') }}" required placeholder="Contoh: Indonesia">
-                    </div>
-                    <div class="form-group">
-                        <label for="category">Kategori <span class="required">*</span></label>
-                        <select id="category" name="category" required>
-                            <option value="" selected hidden>Pilih kategori</option>
-                            <option value="mitologi" {{ old('category') == 'mitologi' ? 'selected' : '' }}>🏛️ Mitologi</option>
-                            <option value="folklore" {{ old('category') == 'folklore' ? 'selected' : '' }}>🎭 Folklor</option>
-                            <option value="urban legend" {{ old('category') == 'urban legend' ? 'selected' : '' }}>🌙 Legenda Urban</option>
-                        </select>
-                    </div>
-                </div>
 
-                <div class="form-section">
-                    <h3>📝 Deskripsi</h3>
-                    <div class="form-group">
-                        <label for="description">Cerita Lengkap <span class="required">*</span></label>
-                        <textarea id="description" name="description" required placeholder="Tulis ringkasan cerita legenda ini dengan detail...">{{ old('description') }}</textarea>
-                        <div class="form-helper">Sesuaikan dengan tema dan deskripsi legenda</div>
+                    <div class="search-container">
+                        <label>Search Location</label>
+                        <input type="text" id="locationSearch" placeholder="Search city or landmark...">
+                        <div class="search-loading" id="searchLoading">⌛</div>
                     </div>
-                </div>
 
-                <div class="form-section">
-                    <h3>📍 Lokasi</h3>
-                    <div class="input-row">
-                        <div class="form-group">
-                            <label for="latitude">Latitude <span class="required">*</span></label>
-                            <input type="number" id="latitude" name="latitude" value="{{ old('latitude') }}" step="any" required placeholder="-6.914744">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label>Country (Auto-filled)</label>
+                            <input type="text" name="country" id="country" value="{{ old('country') }}" required readonly>
                         </div>
-                        <div class="form-group">
-                            <label for="longitude">Longitude <span class="required">*</span></label>
-                            <input type="number" id="longitude" name="longitude" value="{{ old('longitude') }}" step="any" required placeholder="107.609810">
-                        </div>
-                    </div>
-                    <div class="map-picker">
-                        <p class="map-title">🗺️ Klik pada peta untuk memilih lokasi cerita</p>
-                        <div id="locationMap"></div>
-                    </div>
-                </div>
-
-                <div class="form-section">
-                    <h3>🖼️ Media</h3>
-                    <div class="form-group">
-                        <label for="images">Gambar Pendukung (Bisa lebih dari 1)</label>
-                        <div class="file-input-wrapper">
-                            <input type="file" id="images" name="images[]" accept="image/*" multiple>
-                            <label for="images" class="file-input-label">
-                                <span class="file-input-icon">📸</span>
-                                <span class="file-input-text">
-                                    <span class="main">Pilih gambar atau drag & drop di sini</span>
-                                    <span class="sub">JPG, PNG atau GIF (Max: 2MB per file)</span>
-                                </span>
-                            </label>
-                            <div id="fileList" class="file-list"></div>
-                            <div id="fileCount" class="file-count" style="display:none;"></div>
+                        <div>
+                            <label>Category</label>
+                            <select name="category" required>
+                                <option value="mitologi">Mythology</option>
+                                <option value="folklore">Folklore</option>
+                                <option value="urban legend">Legends</option>
+                                <option value="dongeng">Fairy Tale</option>
+                                <option value="religi">Religious</option>
+                                <option value="non-fiksi">Non-Fiction</option>
+                            </select>
                         </div>
                     </div>
                 </div>
 
-                <button type="submit" class="submit primary">✨ Buat Cerita</button>
+                <div class="form-section">
+                    <h3>Location on the Map</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 10px;">
+                        <div>
+                            <label>Latitude</label>
+                            <input type="text" name="latitude" id="lat" value="{{ old('latitude', '0') }}" required readonly>
+                        </div>
+                        <div>
+                            <label>Longitude</label>
+                            <input type="text" name="longitude" id="lng" value="{{ old('longitude', '0') }}" required readonly>
+                        </div>
+                    </div>
+                    <div class="map-picker-container">
+                        <div id="map" class="map-picker"></div>
+                    </div>
+                    <p style="font-size: 0.75rem; color: var(--gold-dim); margin-top: 8px; font-style: italic;">* Tap the map to set exact coordinates</p>
+                </div>
+
+                <div class="form-section">
+                    <h3>The Narrative</h3>
+                    <label>Description</label>
+                    <textarea name="description" rows="6" required placeholder="Write the ancient tale here...">{{ old('description') }}</textarea>
+                    <p style="font-size: 0.75rem; color: var(--gold-dim); margin-top: 8px; font-style: italic;">
+                        * Tip: Use <code>[IMG_0]</code>, <code>[IMG_1]</code>, etc. in the description to place specific images between paragraphs.
+                    </p>
+                </div>
+
+                <div class="form-section">
+                    <h3>Audio Narrative (Optional)</h3>
+                    <div class="file-upload-wrapper">
+                        <div class="file-upload-content">
+                            <span>🎙️</span> <span id="audioText">Click to upload audio (MP3, WAV, M4A)</span>
+                        </div>
+                        <input type="file" name="audio" id="audioInput" accept="audio/*">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Illustrations</h3>
+                    <div class="file-upload-wrapper">
+                        <div class="file-upload-content">
+                            <span>🖼️</span> <span id="fileText">Click to upload images</span>
+                        </div>
+                        <input type="file" name="images[]" id="fileInput" multiple accept="image/*">
+                    </div>
+                    <div id="imagePreviewContainer" class="image-preview-container"></div>
+                </div>
+
+                <button type="submit" class="btn-submit">SEAL THE ARCHIVE</button>
             </form>
         </div>
     </div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // File input handler for multiple files
-        const fileInput = document.getElementById('images');
-        const fileList = document.getElementById('fileList');
-        const fileCount = document.getElementById('fileCount');
-        const fileInputLabel = document.querySelector('.file-input-label');
+        const map = L.map('map').setView([0, 0], 2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
 
-        function updateFileDisplay() {
-            fileList.innerHTML = '';
-            const files = Array.from(fileInput.files);
-            
-            if (files.length > 0) {
-                files.forEach((file, index) => {
-                    const fileSize = (file.size / 1024 / 1024).toFixed(2);
-                    const fileItem = document.createElement('div');
-                    fileItem.className = 'file-item';
-                    fileItem.innerHTML = `
-                        <div class="file-item-info">
-                            ${file.name} (${fileSize}MB)
-                        </div>
-                        <button type="button" class="file-item-remove" onclick="removeFile(${index})">Hapus</button>
-                    `;
-                    fileList.appendChild(fileItem);
-                });
-                
-                fileCount.textContent = `${files.length} file terpilih`;
-                fileCount.style.display = 'block';
-            } else {
-                fileCount.style.display = 'none';
-            }
+        let marker;
+
+        function setLocation(lat, lng, country) {
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lng]).addTo(map);
+            document.getElementById('lat').value = lat.toFixed(6);
+            document.getElementById('lng').value = lng.toFixed(6);
+            if(country) document.getElementById('country').value = country;
         }
 
-        function removeFile(index) {
-            const dataTransfer = new DataTransfer();
-            const files = Array.from(fileInput.files);
-            
-            files.forEach((file, i) => {
-                if (i !== index) {
-                    dataTransfer.items.add(file);
+        map.on('click', function(e) {
+            const lat = e.latlng.lat;
+            const lng = e.latlng.lng;
+            fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng)
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    const country = (data.address && data.address.country) ? data.address.country : "Unknown";
+                    setLocation(lat, lng, country);
+                });
+        });
+
+        const searchInput = document.getElementById('locationSearch');
+        const loading = document.getElementById('searchLoading');
+        let timeout;
+
+        searchInput.addEventListener('input', function() {
+            clearTimeout(timeout);
+            loading.classList.add('active');
+            timeout = setTimeout(function() {
+                const q = searchInput.value;
+                if (q.length < 3) {
+                    loading.classList.remove('active');
+                    return;
                 }
+                fetch("https://nominatim.openstreetmap.org/search?format=json&q=" + q + "&limit=1")
+                    .then(function(r) { return r.json(); })
+                    .then(function(data) {
+                        loading.classList.remove('active');
+                        if (data[0]) {
+                            const lat = parseFloat(data[0].lat);
+                            const lng = parseFloat(data[0].lon);
+                            const country = data[0].display_name.split(',').pop().trim();
+                            map.flyTo([lat, lng], 10);
+                            setLocation(lat, lng, country);
+                        }
+                    });
+            }, 800);
+        });
+
+        document.getElementById('fileInput').addEventListener('change', function() {
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+            const files = Array.from(this.files);
+            document.getElementById('fileText').innerText = files.length + " file(s) selected";
+
+            files.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `
+                        <img src="${e.target.result}">
+                        <span class="index-tag">[IMG_${index}]</span>
+                    `;
+                    container.appendChild(div);
+                }
+                reader.readAsDataURL(file);
             });
-            
-            fileInput.files = dataTransfer.files;
-            updateFileDisplay();
-        }
-
-        fileInput.addEventListener('change', updateFileDisplay);
-
-        // Drag and drop functionality
-        const dropZone = fileInputLabel;
-        
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.style.borderColor = 'rgba(247,187,83,0.8)';
-            dropZone.style.background = 'linear-gradient(135deg, rgba(247,187,83,0.25), rgba(231,127,27,0.2))';
         });
 
-        dropZone.addEventListener('dragleave', (e) => {
-            e.preventDefault();
-            dropZone.style.borderColor = 'rgba(247,187,83,0.4)';
-            dropZone.style.background = 'linear-gradient(135deg, rgba(247,187,83,0.08), rgba(231,127,27,0.06))';
-        });
-
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.style.borderColor = 'rgba(247,187,83,0.4)';
-            dropZone.style.background = 'linear-gradient(135deg, rgba(247,187,83,0.08), rgba(231,127,27,0.06))';
-            
-            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                const dataTransfer = new DataTransfer();
-                const currentFiles = Array.from(fileInput.files);
-                const droppedFiles = Array.from(e.dataTransfer.files);
-                
-                [...currentFiles, ...droppedFiles].forEach(file => {
-                    dataTransfer.items.add(file);
-                });
-                
-                fileInput.files = dataTransfer.files;
-                updateFileDisplay();
+        document.getElementById('audioInput').addEventListener('change', function() {
+            if (this.files.length > 0) {
+                document.getElementById('audioText').innerText = this.files[0].name;
             }
         });
-
-        const map = L.map('locationMap', {
-            center: [0, 0],
-            zoom: 2,
-            minZoom: 2,
-            maxZoom: 18,
-            worldCopyJump: false,
-            attributionControl: false,
-        });
-
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://carto.com/">Carto</a> &amp; OpenStreetMap contributors',
-            noWrap: true,
-        }).addTo(map);
-
-        let pickerMarker = null;
-
-        function updateLocationFields(lat, lng) {
-            document.getElementById('latitude').value = lat.toFixed(6);
-            document.getElementById('longitude').value = lng.toFixed(6);
-        }
-
-        map.on('click', function (event) {
-            const { lat, lng } = event.latlng;
-            if (pickerMarker) {
-                pickerMarker.setLatLng(event.latlng);
-            } else {
-                pickerMarker = L.marker(event.latlng).addTo(map);
-            }
-            updateLocationFields(lat, lng);
-        });
-
-        const initialLat = parseFloat(document.getElementById('latitude').value);
-        const initialLng = parseFloat(document.getElementById('longitude').value);
-        if (!isNaN(initialLat) && !isNaN(initialLng)) {
-            const initialLatLng = [initialLat, initialLng];
-            pickerMarker = L.marker(initialLatLng).addTo(map);
-            map.setView(initialLatLng, 5);
-        }
     </script>
 </body>
 </html>

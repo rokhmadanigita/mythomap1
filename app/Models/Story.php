@@ -13,6 +13,7 @@ class Story extends Model
         'category',
         'description',
         'image',
+        'audio',
         'latitude',
         'longitude',
         'user_id',

@@ -3,60 +3,53 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tentang - MythoMap</title>
+    <title>About - MythoMap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/mythomap.css') }}">
     <style>
-        :root {
-            color-scheme: dark;
-            font-family: 'Inter', Arial, sans-serif;
-            background: #08101a;
-            color: #eef2f6;
-        }
-        * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top left, rgba(238,242,246,0.08), transparent 20%), #08101a; }
-        a { color: inherit; text-decoration: none; }
-        .page-shell { padding: 28px 32px; }
-        .page-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start; margin-bottom: 28px; }
-        .page-header h1 { margin: 0; font-size: 2.2rem; }
-        .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: #eef2f6; transition: transform 0.2s ease, background 0.2s ease; }
-        .button:hover { transform: translateY(-1px); background: rgba(255,255,255,0.14); }
-        .content-card { background: rgba(14,22,34,0.95); border: 1px solid rgba(255,255,255,0.08); border-radius: 28px; padding: 28px; box-shadow: 0 24px 70px rgba(0,0,0,0.18); max-width: 940px; }
-        .content-card p { margin: 0 0 18px; line-height: 1.8; color: #c7d2df; }
-        .feature-grid { display: grid; gap: 18px; margin-top: 18px; }
-        .feature-item { padding: 20px; border-radius: 22px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
-        .feature-item h3 { margin: 0 0 10px; color: #fff; }
-        .feature-item p { margin: 0; color: #9db0cc; }
-        @media (min-width: 720px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .container { max-width: 900px; margin: 0 auto; padding: 80px 24px; position: relative; z-index: 10; }
+        .about-card { background: rgba(15, 10, 5, 0.7); border: 1px solid var(--border); padding: 50px; border-radius: 4px; box-shadow: 0 30px 100px rgba(0,0,0,0.5); }
+        .about-card h1 { color: var(--gold-light); font-size: 3rem; margin-bottom: 20px; text-align: center; }
+        .about-card p { font-size: 1.25rem; line-height: 1.8; color: var(--ink-dim); margin-bottom: 24px; text-align: justify; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .feature-item { border: 1px solid rgba(200,146,42,0.2); padding: 25px; background: rgba(200,146,42,0.03); border-radius: 2px; }
+        .feature-item h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 12px; font-size: 1.1rem; }
+        .feature-item p { font-size: 1rem; color: var(--ink-faint); margin: 0; text-align: left; }
+        .btn-home { display: inline-block; margin-top: 40px; font-family: 'Cinzel', serif; color: var(--gold-light); text-decoration: none; border-bottom: 1px solid var(--gold-dim); padding-bottom: 4px; transition: all 0.3s; }
+        .btn-home:hover { color: var(--ink); border-color: var(--gold-light); letter-spacing: 1px; }
     </style>
 </head>
-<body>
-    <div class="page-shell">
-        <div class="page-header">
-            <div>
-                <h1>Tentang MythoMap</h1>
-                <p style="margin:8px 0 0; color:#90a2bb; max-width: 640px;">MythoMap mengumpulkan legenda, mitos, dan cerita budaya dari berbagai belahan dunia dan menempatkannya pada peta interaktif.</p>
-            </div>
-            <a href="{{ url('/') }}" class="button">← Kembali ke Peta</a>
-        </div>
-        <div class="content-card">
-            <p>Tujuan MythoMap adalah membantu pengguna menemukan cerita budaya dengan cara yang visual, modern, dan mudah diakses. Setiap legenda dikaitkan dengan lokasi geografis, kategori, dan garis besar cerita untuk pengalaman eksplorasi yang imersif.</p>
-            <p>Di sini, kamu bisa menjelajahi kisah mitologi, folklor, dan legenda urban dalam satu peta dunia. Cerita dapat ditambahkan oleh pengguna terdaftar sehingga komunitas dapat ikut memelihara koleksi kisah mitos.</p>
+<body class="global-grain">
+    <div class="global-frame"></div>
+    <div class="container">
+        <div class="about-card">
+            <h1 class="cinzel">MythoMap</h1>
+            <div class="ornament">✦ ✧ ✦</div>
+            <p>MythoMap adalah arsip digital yang didedikasikan untuk melestarikan legenda kuno, cerita rakyat, dan kisah mitos dari setiap sudut dunia. Misi kami adalah menghubungkan penjelajah modern dengan kebijaksanaan masa lalu yang tak lekang oleh waktu melalui pengalaman visual yang interaktif.</p>
+            <p>Setiap budaya memiliki ceritanya sendiri yang menjelaskan hal-hal yang tidak dapat dijelaskan. Baik itu epik heroik dari Mediterania atau legenda urban misterius dari Asia modern, MythoMap menempatkan narasi-narasi ini pada tempatnya: di peta sejarah manusia.</p>
+
             <div class="feature-grid">
                 <div class="feature-item">
                     <h3>Peta Interaktif</h3>
-                    <p>Temukan legenda berdasarkan negara dan koordinat, lalu klik marker untuk membaca cerita lengkap.</p>
+                    <p>Menjelajah melalui geografi dan waktu. Temukan legenda dengan mengklik penanda di berbagai benua.</p>
                 </div>
                 <div class="feature-item">
-                    <h3>Kategori Cerita</h3>
-                    <p>Filter cerita berdasarkan mitologi, folklor, atau legenda urban untuk melihat kisah sesuai minat.</p>
+                    <h3>Kategori Terkurasi</h3>
+                    <p>Saring berdasarkan Mitologi, Cerita Rakyat, atau Legenda Urban untuk menemukan jenis misteri yang Anda cari.</p>
                 </div>
                 <div class="feature-item">
-                    <h3>Tambah Cerita</h3>
-                    <p>Pengguna terdaftar dapat menambahkan legenda baru lengkap dengan lokasi dan deskripsi singkat.</p>
+                    <h3>Digerakkan Komunitas</h3>
+                    <p>Pencerita yang terdaftar dapat menyumbangkan legenda baru, memastikan arsip ini terus berkembang.</p>
                 </div>
                 <div class="feature-item">
-                    <h3>Desain Gelap</h3>
-                    <p>Tampilan clean dan atmosfer gelap mendukung pengalaman eksplorasi tema mitos dan legenda.</p>
+                    <h3>Estetika Mitologis</h3>
+                    <p>Dirancang untuk membangkitkan nuansa perkamen tua dan artefak emas, menghormati semangat dari setiap cerita.</p>
                 </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="{{ url('/') }}" class="btn-home">← Back to Map</a>
             </div>
         </div>
     </div>

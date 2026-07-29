@@ -22,7 +22,8 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/stories');
+            // Diarahkan ke halaman utama (peta) setelah login
+            return redirect()->intended('/')->with('success', 'Selamat datang kembali!');
         }
 
         return back()->withErrors([

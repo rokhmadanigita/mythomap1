@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('country');
-            $table->enum('category', ['mitologi', 'folklore', 'urban legend']);
+            $table->enum('category', ['mitologi', 'folklore', 'urban legend','Fairy tale','religi','non fiksi','dongeng']);
             $table->text('description');
             $table->string('image')->nullable();
             $table->decimal('latitude', 10, 7);

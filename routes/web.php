@@ -4,9 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Models\Story;
 
 Route::get('/', function () {
-    return view('welcome');
+    $stories = Story::all();
+    return view('welcome', compact('stories'));
 })->name('home');
 
 Route::get('/api/stories', [StoryController::class, 'apiIndex']);
